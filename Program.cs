@@ -11,7 +11,7 @@ builder.Services.Configure<AuthenticationConfigurationOptions>(options =>
 {
     options.RegistrationEnabled = true;
     options.VerificationEnabled = true;
-    options.UsernameOnlyLogin = true;
+    options.UsernameOnlyLogin = false;
 });
 
 builder.Services.AddScoped<AuthenticationConfiguration>();

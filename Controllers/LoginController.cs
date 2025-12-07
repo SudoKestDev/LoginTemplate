@@ -42,7 +42,10 @@ public class LoginController : ControllerBase
             account = _context.Users.FirstOrDefaultAsync(x => x.UserName == request.Name || x.Email == request.Name);
 
         if (account.Result == null)
-            return NotFound("No account found with that username or email");
+            if (!_authConf.GetOptions().UsernameOnlyLogin)
+                return NotFound("No account found with that username or email");
+            else
+                return NotFound("No account found with that username");
         
         if (!Argon2.Verify(account.Result.HashedPassword, request.Password)) 
             return Unauthorized("Invalid credentials");
@@ -55,6 +58,11 @@ public class LoginController : ControllerBase
             new Claim("Role", account.Result.Role)
         };
         
+        
+        if (!_authConf.GetOptions().UsernameOnlyLogin)
+            if (account.Result.Email != null)
+                claims.Add(new Claim("Email", account.Result.Email));
+
         if (account.Result.IsVerified) 
             claims.Add(new Claim("Verified", "true"));
         
