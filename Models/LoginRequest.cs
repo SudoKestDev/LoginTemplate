@@ -1,4 +1,4 @@
-namespace LT.Models;
+namespace LoginTemplate.Models;
 
 //Login Request Model - Model representing a request to log into a existing user/account.
 public class LoginRequest

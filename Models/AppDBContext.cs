@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace LT.Models;
+namespace LoginTemplate.Models;
 
 public class AppDBContext : DbContext
 {

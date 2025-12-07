@@ -1,14 +1,14 @@
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 using Isopoh.Cryptography.Argon2;
-using LT.Misc;
-using LT.Models;
+using LoginTemplate.Misc;
+using LoginTemplate.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace LT.Controllers;
+namespace LoginTemplate.Controllers;
 
 //Login Controller - Controller responsible for handling login requests, registering new users, and verifying accounts.
 public class LoginController : ControllerBase
@@ -34,7 +34,12 @@ public class LoginController : ControllerBase
             return BadRequest("Already logged in");
      
         //Find the user requested by the email or username given.
-        var account = _context.Users.FirstOrDefaultAsync(x => x.UserName == request.Name || x.Email == request.Name);
+        Task<User?> account;
+        
+        if (_authConf.GetOptions().UsernameOnlyLogin)
+            account = _context.Users.FirstOrDefaultAsync(x => x.UserName == request.Name);
+        else
+            account = _context.Users.FirstOrDefaultAsync(x => x.UserName == request.Name || x.Email == request.Name);
 
         if (account.Result == null)
             return NotFound("No account found with that username or email");
@@ -47,7 +52,6 @@ public class LoginController : ControllerBase
         {
             new Claim(ClaimTypes.NameIdentifier, account.Result.Id.ToString()),
             new Claim(ClaimTypes.Name, account.Result.UserName),
-            new Claim("Email", account.Result.Email),
             new Claim("Role", account.Result.Role)
         };
         
@@ -128,7 +132,7 @@ public class LoginController : ControllerBase
             IsVerified = false,
             HashedVerifyCode = Argon2.Hash(verCode),
             VerifyCodeStart = DateTime.UtcNow,
-            Role = "User"
+            Role = Roles.User
         };
         
         if (!_authConf.GetOptions().VerificationEnabled) 

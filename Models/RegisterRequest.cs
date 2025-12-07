@@ -1,4 +1,4 @@
-namespace LT.Models;
+namespace LoginTemplate.Models;
 
 //Register Request Model - Model representing a request to register a new user/account.
 public class RegisterRequest

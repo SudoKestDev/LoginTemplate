@@ -1,13 +1,13 @@
-namespace LT.Models;
+namespace LoginTemplate.Models;
 
 public class User
 {
     public int Id { get; set; }
     public string UserName { get; set; }
-    public string Email { get; set; }
+    public string? Email { get; set; }
     public string HashedPassword { get; set; }
     public bool IsVerified { get; set; } = false;
-    public DateTime VerifyCodeStart { get; set; }
-    public string HashedVerifyCode { get; set; }
+    public DateTime? VerifyCodeStart { get; set; }
+    public string? HashedVerifyCode { get; set; }
     public string Role { get; set; }
 }

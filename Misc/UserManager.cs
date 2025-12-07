@@ -1,7 +1,7 @@
-using LT.Models;
+using LoginTemplate.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace LT.Misc;
+namespace LoginTemplate.Misc;
 
 public class UserManager
 {

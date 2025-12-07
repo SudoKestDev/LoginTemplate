@@ -1,4 +1,4 @@
-namespace LT.Misc;
+namespace LoginTemplate.Misc;
 
 public class CookieSettings
 {
