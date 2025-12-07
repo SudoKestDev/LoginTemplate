@@ -1,0 +1,6 @@
+@LoginTemplate_HostAddress = http://localhost:5168
+
+GET {{LoginTemplate_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
